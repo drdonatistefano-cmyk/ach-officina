@@ -20,7 +20,11 @@ jobs:
         run: |
           mkdir clip; n=0
           for u in $URLS; do
-            case "$u" in https://videos.pexels.com/*.mp4) ;; *) echo "salto $u"; continue;; esac
+            case "$u" in
+              https://images.pexels.com/photos/*.jpeg) id=$(basename "$(dirname "$u")"); curl -sfL --max-time 60 -o "clip/foto-$id.jpg" "$u?auto=compress&cs=tinysrgb&w=1600" || echo "non scaricata $u"; continue;;
+              https://videos.pexels.com/*.mp4) ;;
+              *) echo "salto $u"; continue;;
+            esac
             n=$((n+1)); id=$(basename "$(dirname "$u")")
             curl -sfL --max-time 120 -o tmp.mp4 "$u" || { echo "non scaricata $u"; continue; }
             ffmpeg -v error -y -i tmp.mp4 -t 10 -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30" -an -c:v libx264 -preset veryfast -crf 22 "clip/pexels-$id.mp4"
@@ -28,5 +32,9 @@ jobs:
           ls -la clip
       - env:
           GH_TOKEN: ${{ github.token }}
+        run: |   # toglie le bozze vecchie, poi bozza nuova
+          for t in $(gh release list -R "${{ github.repository }}" --limit 50 --json tagName,isDraft --jq '.[] | select(.isDraft and (.tagName|startswith("clip-"))) | .tagName'); do gh release delete "$t" -y -R "${{ github.repository }}" || true; done
+      - env:
+          GH_TOKEN: ${{ github.token }}
         run: |   # bozza di release: non è pubblica, la vede solo chi ha accesso; la chat la cancella dopo averla presa
-          gh release create "clip-${{ github.run_id }}" clip/*.mp4 --draft --title "clip TikTok (bozza)" --notes "Clip Pexels, licenza libera. Da cancellare." -R "${{ github.repository }}"
+          gh release create "clip-${{ github.run_id }}" clip/* --draft --title "clip TikTok (bozza)" --notes "Clip Pexels, licenza libera. Da cancellare." -R "${{ github.repository }}"
