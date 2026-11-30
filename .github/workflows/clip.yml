@@ -1,12 +1,14 @@
 name: Clip libere per i video TikTok
 # 30/11/2026: scarica clip con licenza libera (Pexels) per i video di @achevents.com, le accorcia a 10 s e 1080x1920,
-# le lascia come artefatto per 1 giorno (le prende la chat di coordinamento). Gratis: minuti dell'officina.
+# le lascia in una release in bozza (non pubblica) (le prende la chat di coordinamento). Gratis: minuti dell'officina.
 on:
   workflow_dispatch:
     inputs:
       urls:
         description: indirizzi mp4 separati da spazio
         required: true
+permissions:
+  contents: write
 jobs:
   scarica:
     runs-on: ubuntu-latest
@@ -24,8 +26,7 @@ jobs:
             ffmpeg -v error -y -i tmp.mp4 -t 10 -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30" -an -c:v libx264 -preset veryfast -crf 22 "clip/pexels-$id.mp4"
           done
           ls -la clip
-      - uses: actions/upload-artifact@v4
-        with:
-          name: clip
-          path: clip
-          retention-days: 1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |   # bozza di release: non è pubblica, la vede solo chi ha accesso; la chat la cancella dopo averla presa
+          gh release create "clip-${{ github.run_id }}" clip/*.mp4 --draft --title "clip TikTok (bozza)" --notes "Clip Pexels, licenza libera. Da cancellare." -R "${{ github.repository }}"
