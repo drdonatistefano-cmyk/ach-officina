@@ -1,0 +1,31 @@
+name: Clip libere per i video TikTok
+# 30/11/2026: scarica clip con licenza libera (Pexels) per i video di @achevents.com, le accorcia a 10 s e 1080x1920,
+# le lascia come artefatto per 1 giorno (le prende la chat di coordinamento). Gratis: minuti dell'officina.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: indirizzi mp4 separati da spazio
+        required: true
+jobs:
+  scarica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+      - env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          mkdir clip; n=0
+          for u in $URLS; do
+            case "$u" in https://videos.pexels.com/*.mp4) ;; *) echo "salto $u"; continue;; esac
+            n=$((n+1)); id=$(basename "$(dirname "$u")")
+            curl -sfL --max-time 120 -o tmp.mp4 "$u" || { echo "non scaricata $u"; continue; }
+            ffmpeg -v error -y -i tmp.mp4 -t 10 -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30" -an -c:v libx264 -preset veryfast -crf 22 "clip/pexels-$id.mp4"
+          done
+          ls -la clip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clip
+          path: clip
+          retention-days: 1
