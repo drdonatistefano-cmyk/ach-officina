@@ -1,0 +1,69 @@
+name: App Android per Google Play (achevents.com)
+# 30/11/2026 (Stefano: «lavora su app per play»): costruisce l'app Android di achevents.com (Trusted Web Activity:
+# apre il sito a tutto schermo, il sito resta l'unica fonte). Gratis: minuti dell'officina.
+# Risultato in una release in BOZZA (non pubblica): app-release.aab (da caricare su Play Console),
+# app-release.apk (da provare sul telefono), assetlinks.json (da mettere su achevents.com/.well-known/).
+# La chiave di caricamento resta in un'altra bozza, «app-play-chiave»: alla prima volta la crea, poi la riusa sempre.
+# Non stampa mai la password della chiave nei log.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  costruisci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Chiave di caricamento (la riusa o la crea)
+        run: |
+          id=$(gh api "repos/$R/releases?per_page=100" --jq '[.[] | select(.draft and .name=="app-play-chiave")][0].assets[0].id // empty')
+          if [ -n "$id" ]; then
+            gh api -H "Accept: application/octet-stream" "repos/$R/releases/assets/$id" > chiave.zip
+            unzip -q chiave.zip
+            echo "chiave esistente riusata"
+          else
+            openssl rand -hex 24 > chiave.password
+            keytool -genkeypair -v -keystore chiave.keystore -alias ach -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$(cat chiave.password)" -keypass "$(cat chiave.password)" \
+              -dname "CN=Ach, O=Ach's Guides, L=Bologna, C=IT" >/dev/null 2>&1
+            zip -q chiave.zip chiave.keystore chiave.password
+            gh release create app-play-chiave chiave.zip --draft --title "app-play-chiave" \
+              --notes "Chiave di caricamento dell'app Android (bozza, non pubblica). NON cancellare: serve per ogni aggiornamento." -R "$R"
+            echo "chiave nuova creata e salvata in bozza"
+          fi
+          echo "::add-mask::$(cat chiave.password)"
+      - name: Progetto Android dal manifesto del sito
+        run: |
+          cd app-play && npm init -y >/dev/null && npm i -s @bubblewrap/core@1.28.0
+          node costruisci.mjs progetto ${{ github.run_number }}
+      - name: Compila
+        run: |
+          cd app-play/progetto && chmod +x gradlew
+          ./gradlew --no-daemon -q bundleRelease assembleRelease
+      - name: Firma e assetlinks
+        run: |
+          P=$(cat chiave.password); mkdir uscita
+          cp app-play/progetto/app/build/outputs/bundle/release/app-release.aab uscita/
+          jarsigner -keystore chiave.keystore -storepass "$P" -keypass "$P" uscita/app-release.aab ach >/dev/null
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/zipalign" -f 4 app-play/progetto/app/build/outputs/apk/release/app-release-unsigned.apk uscita/app-release.apk
+          "$BT/apksigner" sign --ks chiave.keystore --ks-pass "pass:$P" --ks-key-alias ach --key-pass "pass:$P" uscita/app-release.apk
+          FP=$(keytool -list -v -keystore chiave.keystore -alias ach -storepass "$P" | sed -n 's/.*SHA256: //p' | head -1)
+          printf '[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.achevents.app","sha256_cert_fingerprints":["%s"]}}]\n' "$FP" > uscita/assetlinks.json
+          cat uscita/assetlinks.json; ls -la uscita
+      - name: Bozza con l'app (toglie le bozze vecchie dell'app, mai la chiave)
+        run: |
+          for t in $(gh release list -R "$R" --limit 50 --json tagName,isDraft --jq '.[] | select(.isDraft and (.tagName|startswith("app-play-")) and .tagName!="app-play-chiave") | .tagName'); do gh release delete "$t" -y -R "$R" || true; done
+          gh release create "app-play-${{ github.run_id }}" uscita/* --draft --title "App Android achevents (bozza)" \
+            --notes "versionCode ${{ github.run_number }}. AAB per Play Console, APK per provarla, assetlinks.json per il sito." -R "$R"
