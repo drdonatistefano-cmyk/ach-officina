@@ -49,6 +49,17 @@ jobs:
           else
             echo "non è la prima domenica del mese: elenchi ufficiali al prossimo mese"
           fi
+      - name: Copie delle guide sul web (la prima domenica del mese)
+        # 30/11/2026 (Stefano: «difendere i miei siti da rastrellamenti e copie dei dati»): al massimo 12 ricerche Exa
+        # gratuite (contate con Sweb), frasi nostre di Places e Dishes; risultato solo nel privato (contatti/sorveglianza/).
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          if [ "$(date -u +%d)" -le 7 ]; then
+            python3 strumenti/sala_chiusa.py sorveglia-copie --salva 2>/dev/null | tail -n 3 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g; s#https?://[^ ]+#[link]#g'
+          else
+            echo "non è la prima domenica del mese: copie al prossimo mese"
+          fi
       - name: Pulizia dei file scaduti secondo le regole (snello.py; solo il numero esce qui)
         # 23/11/2026 (Stefano: «ok se conviene ed hai verificato tutto»). Toglie da main SOLO i file oltre la scadenza delle
         # regole già approvate (REGOLE 14) e già uguali su GitHub; ognuno resta nella storia di git e ha la sua riga in
