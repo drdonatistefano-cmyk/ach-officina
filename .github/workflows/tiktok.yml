@@ -1,0 +1,49 @@
+# Video TikTok della settimana (Stefano 30/11/2026: «proviamo a caricare i video per città… fa tutto per mettermi in
+# condizione di non fare praticamente nulla»). Ogni giovedì mattina: due video per ognuna delle sette città di Events
+# (serate del weekend, cose gratis) con le didascalie pronte, pubblicati come «release» di questo repository:
+#   https://github.com/drdonatistefano-cmyk/ach-officina/releases/latest   (indirizzo fisso, sempre l'ultima settimana)
+# Solo dati pubblici di Events; minuti gratis (repository pubblico). Si tengono le ultime 3 settimane.
+name: Video TikTok della settimana
+on:
+  schedule:
+    - cron: "17 5 * * 4"      # giovedì 06:17 in Italia (inverno)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tiktok
+  cancel-in-progress: false
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/eventi-bologna
+          path: eventi
+      - name: Strumenti (ffmpeg, emoji, Pillow)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null
+          python3 -m pip install -q --disable-pip-version-check pillow
+      - name: Video delle sette città
+        env:
+          EVENTI_DIR: ${{ github.workspace }}/eventi
+          VIDEO_CARATTERI: ${{ github.workspace }}/tiktok/caratteri
+        run: python3 tiktok/video_tiktok.py uscita
+      - name: Pubblica la settimana (release) e toglie le vecchie
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          ls uscita/*.mp4 >/dev/null
+          GIORNO=$(date -u +%Y-%m-%d)
+          TAG="tiktok-$GIORNO"
+          { echo "Video TikTok per il weekend · profilo @achevents.com"; echo;
+            echo "Per ogni video: tocca il file .mp4, poi Condividi → Salva video; in TikTok: + → scegli il video → aggiungi un suono di tendenza a volume basso → incolla la didascalia qui sotto → Pubblica (meglio giovedì o venerdì tra le 18 e le 21)."; echo;
+            cat uscita/didascalie.txt; } > note.md
+          gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" uscita/*.mp4 uscita/didascalie.txt --title "TikTok · weekend dal $GIORNO" --notes-file note.md --latest
+          gh release list --limit 50 --json tagName,createdAt --jq '.[] | select(.tagName|startswith("tiktok-")) | .tagName' | tail -n +4 | while read t; do gh release delete "$t" --yes --cleanup-tag || true; done
