@@ -15,6 +15,7 @@ m.appVersionCode = Number(codice || 1);
 m.appVersionName = '1.0.' + (codice || 1);
 m.appVersion = m.appVersionName;
 m.signingKey = { path: '../chiave.keystore', alias: 'ach' };
+m.minSdkVersion = 24;                     // richiesto da androidbrowserhelper 2.8 (Android 7 e successivi)
 m.enableNotifications = false;
 m.fallbackType = 'customtabs';
 m.navigationColor = m.themeColor;
