@@ -11,7 +11,9 @@ name: Sala chiusa
 # repository pubblico. Mai due giri della coda insieme (concurrency qui sotto); la posta non passa mai dalla coda.
 on:
   schedule:
-    - cron: "17 * * * *"
+    # 30/11/2026 (Stefano 11:50 «sistema sta roba»): GitHub ritarda di 40-60 minuti e a volte salta il giro orario (30/11:
+    # nessun giro fra 08:55Z e 10:33Z, Xweb in coda dalle 10:00 partito alle 11:33): ogni 15 minuti. A coda vuota pochi secondi.
+    - cron: "2,17,32,47 * * * *"
   workflow_dispatch:
     inputs:
       lavoro:
