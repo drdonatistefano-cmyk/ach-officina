@@ -397,7 +397,7 @@ def video(form, uscita):
                 incolla(fr, sotto, W / 2, 1080, alfa=min(1, max(0, (tt - .2) / .2)))
             elif t < tot - T_FINE:                            # le voci, dalla n.5 alla n.1, grandi e al centro
                 tt = t - T_GAN - T_PRO
-                i = int(tt // T_VOCE); x = tt - i * T_VOCE
+                i = min(int(tt // T_VOCE), len(schede) - 1); x = tt - i * T_VOCE
                 dx = (1 - esce(x, 0, .25)) * W if x < .27 else (0 if x < T_VOCE - .16 else -(x - (T_VOCE - .16)) / .16 * W)
                 sc = schede[i]
                 incolla(fr, sc, W / 2, max(300, 860 - sc.height * 1.06 / 2), scala=1.06, dx=dx)
