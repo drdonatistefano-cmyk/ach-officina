@@ -206,15 +206,17 @@ def formati(citta, gg, seme=0):
     if len(serate) >= 3:
         out.append(dict(nome=f'{slug}-serate', voci=serate, colore=0, gancio=p['serate'],
                         promessa=[f'{len(serate)} SERATE', 'DA NON PERDERE 🔥'], sotto='resta fino alla n.1 👇',
-                        fine=['📌 SALVALO', 'PER IL WEEKEND', '👯 ' + p['tag'], p['tag2']],
-                        didascalia=f"{len(serate)} serate {p['casa']} questo weekend ({periodo}) 🔥 Tu quale scegli? Scrivilo nei commenti 👇 "
-                                   f"Segui @achevents.com per il prossimo weekend · tutto il programma su achevents.com {hashtag}"))
+                        fine=['📌 SALVALO', '👯 ' + p['tag'], p['tag2'], '➕ SEGUI: OGNI GIOVEDÌ', 'IL NUOVO WEEKEND'], url=f'achevents.com/{slug}',
+                        anticipo=f'{len(serate)} serate · ven-dom 👇', commento='quale scegli? scrivi il numero 👇',
+                        didascalia=f"Cosa fare a {citta} questo weekend ({periodo}) 🔥 {len(serate)} serate {p['casa']}: tu quale scegli? Scrivi il numero nei commenti 👇 "
+                                   f"Segui @achevents.com: ogni giovedì il nuovo weekend · programma completo su achevents.com/{slug} {hashtag}"))
     if len(gratis) >= 3:
         out.append(dict(nome=f'{slug}-gratis', voci=gratis, colore=3, gancio=p['verde'],
                         promessa=[f'{len(gratis)} COSE GRATIS', 'QUESTO WEEKEND 🆓'], sotto='zero euro, giuro 👇',
-                        fine=['📲 MANDALO', "ALL'AMICO SEMPRE", 'AL VERDE 😅', '📌 E SALVALO'],
-                        didascalia=f"{citta} gratis questo weekend ({periodo}) 🆓 {len(gratis)} cose da fare a zero euro. Ne conosci altre? "
-                                   f"Scrivile nei commenti 👇 Segui @achevents.com · tutto su achevents.com {hashtag} #gratis"))
+                        fine=['📲 MANDALO', "ALL'AMICO AL VERDE 😅", '📌 SALVALO', '➕ SEGUI: OGNI GIOVEDÌ', 'IL NUOVO WEEKEND'], url=f'achevents.com/{slug}',
+                        anticipo=f'{len(gratis)} cose a 0 € · ven-dom 👇', commento='ne conosci altre? scrivile 👇',
+                        didascalia=f"Cosa fare gratis a {citta} questo weekend ({periodo}) 🆓 {len(gratis)} cose a zero euro. Ne conosci altre? Scrivile nei commenti 👇 "
+                                   f"Segui @achevents.com: ogni giovedì il nuovo weekend · tutto su achevents.com/{slug} {hashtag} #gratis"))
     return out
 
 
@@ -354,16 +356,26 @@ def spezza(s, f, larg):
 
 
 def video(form, uscita):
+    """v2 (30/11 sera, revisione marketing): il primo evento arriva a 2 s (prima 2,9 s), aggancio e promessa insieme,
+    schede più grandi al centro dello schermo (non più due terzi vuoti), invito a commentare sotto ogni scheda,
+    chiusura con «segui: ogni giovedì il nuovo weekend» e l'indirizzo della città (achevents.com/bologna)."""
     c1, c2 = SFONDI[form['colore'] % len(SFONDI)]
     voci = form['voci']
-    T_GAN, T_PRO, T_VOCE, T_FINE = 1.5, 1.4, 2.3, 2.6
+    T_GAN, T_PRO, T_VOCE, T_FINE = 1.1, 0.9, 2.1, 3.2
     tot = T_GAN + T_PRO + T_VOCE * len(voci) + T_FINE
-    gancio = [riga(s, font(F_TIT, 128), bordo=8) for s in form['gancio']]
+    gancio = [riga(s, font(F_TIT, 136), bordo=8) for s in form['gancio']]
+    anticipo = riga(form.get('anticipo', ''), font(F_BLK, 62), (255, 230, 0), bordo=5)
     promessa = [riga(s, font(F_TIT, 150), (255, 230, 0), bordo=9) for s in form['promessa']]
     sotto = riga(form['sotto'], font(F_BLK, 58), bordo=4)
     schede = [scheda(v, len(voci) - i) for i, v in enumerate(voci)]
-    fine = [riga(s, font(F_TIT, 120), (255, 255, 255) if i % 2 else (255, 230, 0), bordo=8) for i, s in enumerate(form['fine'])]
-    marchio = riga('achevents.com', font(F_BLK, 52), bordo=4)
+    commento = riga(form.get('commento', ''), font(F_BLK, 54), bordo=4)
+    fine = [riga(s, font(F_TIT, 106), (255, 255, 255) if i % 2 else (255, 230, 0), bordo=8) for i, s in enumerate(form['fine'])]
+    url = form.get('url', 'achevents.com')
+    marchio = riga(url, font(F_BLK, 56), bordo=4)
+    u = riga(url, font(F_TIT, 92), (20, 20, 30), ombra=False)
+    pill = Image.new('RGBA', (u.width + 90, u.height + 40), (0, 0, 0, 0))
+    ImageDraw.Draw(pill).rounded_rectangle((0, 0, pill.width - 1, pill.height - 1), 46, fill=(255, 230, 0, 255))
+    pill.alpha_composite(u, (45, 14))
     with tempfile.TemporaryDirectory() as tmp:
         p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
                               '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
@@ -372,27 +384,30 @@ def video(form, uscita):
             t = k / FPS
             fr = sfondo(t, c1, c2).convert('RGBA')
             # barra di avanzamento: dice «manca poco», si resta
-            ImageDraw.Draw(fr).rounded_rectangle((60, 120, 60 + int((W - 120) * t / tot), 136), 8, fill=(255, 255, 255, 230))
-            if t < T_GAN:                                     # aggancio: entra subito, scuote un poco
+            ImageDraw.Draw(fr).rounded_rectangle((60, 200, 60 + int((W - 120) * t / tot), 216), 8, fill=(255, 255, 255, 230))
+            if t < T_GAN:                                     # aggancio + anticipo del valore: chi scorre capisce in 1 s
                 tremo = 10 * math.sin(t * 40) * max(0, 1 - t * 3)
                 for i, g in enumerate(gancio):
-                    incolla(fr, g, W / 2, 640 + i * 170, scala=esce(t, i * .12, .3), dx=tremo)
+                    incolla(fr, g, W / 2, 700 + i * 180, scala=esce(t, i * .1, .25), dx=tremo)
+                incolla(fr, anticipo, W / 2, 1100, alfa=min(1, max(0, (t - .25) / .2)))
             elif t < T_GAN + T_PRO:                           # promessa + curiosità aperta
                 tt = t - T_GAN
                 for i, g in enumerate(promessa):
-                    incolla(fr, g, W / 2, 560 + i * 190, scala=esce(tt, i * .1, .3))
-                incolla(fr, sotto, W / 2, 1000, alfa=min(1, max(0, (tt - .4) / .3)))
-            elif t < tot - T_FINE:                            # le voci, dalla n.5 alla n.1
+                    incolla(fr, g, W / 2, 640 + i * 190, scala=esce(tt, i * .08, .25))
+                incolla(fr, sotto, W / 2, 1080, alfa=min(1, max(0, (tt - .2) / .2)))
+            elif t < tot - T_FINE:                            # le voci, dalla n.5 alla n.1, grandi e al centro
                 tt = t - T_GAN - T_PRO
                 i = int(tt // T_VOCE); x = tt - i * T_VOCE
-                dx = (1 - esce(x, 0, .28)) * W if x < .3 else (0 if x < T_VOCE - .18 else -(x - (T_VOCE - .18)) / .18 * W)
-                incolla(fr, schede[i], W / 2, 330, dx=dx)
-                incolla(fr, marchio, W / 2, 1420, alfa=.9)
-            else:                                             # chiusura: azioni chiare, poi si riparte dall'inizio
+                dx = (1 - esce(x, 0, .25)) * W if x < .27 else (0 if x < T_VOCE - .16 else -(x - (T_VOCE - .16)) / .16 * W)
+                sc = schede[i]
+                incolla(fr, sc, W / 2, max(300, 860 - sc.height * 1.06 / 2), scala=1.06, dx=dx)
+                incolla(fr, commento, W / 2, 1330, alfa=.95)
+                incolla(fr, marchio, W / 2, 1430, alfa=.9)
+            else:                                             # chiusura: salva, tagga, segui, indirizzo; poi si riparte
                 tt = t - (tot - T_FINE)
                 for i, g in enumerate(fine):
-                    incolla(fr, g, W / 2, 420 + i * 175, scala=esce(tt, i * .14, .3))
-                incolla(fr, marchio, W / 2, 1180, alfa=min(1, tt / .4))
+                    incolla(fr, g, W / 2, 330 + i * 150, scala=esce(tt, i * .12, .25))
+                incolla(fr, pill, W / 2, 1150, scala=esce(tt, .6, .3))
             p.stdin.write(fr.convert('RGB').tobytes())
         p.stdin.close()
         p.wait()
