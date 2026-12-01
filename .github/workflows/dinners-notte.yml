@@ -1,0 +1,30 @@
+name: Dinners di notte
+# 1/12/2026 (Stefano 16:05: «non capisco davvero perché ogni volta devi rifare il sito, trova un metodo di evitarlo»;
+# 16:46: «fai le cose in automatico dopo aver controllato al meglio»). Le chat scrivono solo le fonti di Dinners nel privato;
+# qui, una volta per notte, il lavoro «dinners-notte» della sala chiusa ricostruisce la guida SOLO se le fonti sono
+# cambiate, la controlla e la pubblica su achdinners.com; se qualcosa non torna non pubblica (allarme di avvio.py).
+# Sullo schermo, come in tutta la sala chiusa, solo conteggi. Gratis: repository pubblico.
+on:
+  schedule:
+    - cron: "41 2 * * *"   # 03:41 ora di Roma d'inverno, dopo le prove della notte
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: "sala-chiusa-dinners-notte", cancel-in-progress: false }
+jobs:
+  dinners:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - name: Repository privato (programmi e dati)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/ristoranti-archivio
+          token: ${{ secrets.PRIVATO_TOKEN }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Ricostruzione e pubblicazione di Dinners, a porte chiuse
+        run: |
+          set -o pipefail
+          python3 strumenti/sala_chiusa.py dinners-notte --salva 2>/dev/null | tail -n 3 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g; s#https?://[^ ]+#[link]#g'
