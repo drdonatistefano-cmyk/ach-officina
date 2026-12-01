@@ -34,6 +34,10 @@ jobs:
     timeout-minutes: 350
     env:
       LAVORO: ${{ github.event.inputs.lavoro || (github.event_name == 'schedule' && 'coda') || 'prova' }}
+      # 1/12/2026 (Stefano: «non si blocchi più niente»): git interrompe da solo un trasferimento fermo (sotto 1 KB/s per
+      # 60 secondi) invece di restare appeso fino al tempo massimo del giro
+      GIT_HTTP_LOW_SPEED_LIMIT: "1000"
+      GIT_HTTP_LOW_SPEED_TIME: "60"
     steps:
       # 26/11/2026 (Stefano 25/11 16:12, passo 1): il giro orario guarda prima la coda con una copia leggera (pochi secondi);
       # se è vuota finisce lì, senza scaricare tutto il privato. Ogni altro caso va esattamente come prima.
