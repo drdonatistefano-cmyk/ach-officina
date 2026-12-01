@@ -25,7 +25,9 @@ permissions:
   # coda --smista): un lavoro lungo (feste-1, 330 minuti) non tiene più ferme per ore le richieste brevi (Xweb di Places)
   actions: write
 # 23/11/2026 (Stefano: sì): i lavori della posta (posta-…) vanno uno alla volta, mai due insieme (niente risposte doppie)
-concurrency: { group: "sala-chiusa-${{ startsWith(github.event.inputs.lavoro, 'posta') && 'posta' || github.event.inputs.lavoro || (github.event_name == 'schedule' && 'coda') || 'prova' }}", cancel-in-progress: false }
+# 1/12/2026 (Stefano: «fai in modo che non si blocchi più niente»): il giro della coda ha un gruppo suo, «smista». Dura
+# secondi (fa partire i lavori come giri a sé): un giro vecchio della coda ancora al lavoro non lo ferma più.
+concurrency: { group: "sala-chiusa-${{ (github.event_name == 'schedule' || github.event.inputs.lavoro == 'coda') && 'smista' || startsWith(github.event.inputs.lavoro, 'posta') && 'posta' || github.event.inputs.lavoro || 'prova' }}", cancel-in-progress: false }
 jobs:
   sala:
     runs-on: ubuntu-latest
