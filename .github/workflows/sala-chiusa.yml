@@ -21,6 +21,9 @@ on:
         default: 'prova'
 permissions:
   contents: read
+  # 1/12/2026 (Stefano: «risolvilo per sempre»): il giro della coda fa partire ogni lavoro come giro a sé (sala_chiusa.py
+  # coda --smista): un lavoro lungo (feste-1, 330 minuti) non tiene più ferme per ore le richieste brevi (Xweb di Places)
+  actions: write
 # 23/11/2026 (Stefano: sì): i lavori della posta (posta-…) vanno uno alla volta, mai due insieme (niente risposte doppie)
 concurrency: { group: "sala-chiusa-${{ startsWith(github.event.inputs.lavoro, 'posta') && 'posta' || github.event.inputs.lavoro || (github.event_name == 'schedule' && 'coda') || 'prova' }}", cancel-in-progress: false }
 jobs:
@@ -73,10 +76,11 @@ jobs:
           echo "lavoro=$l" >> "$GITHUB_OUTPUT"; echo "segreti=$s" >> "$GITHUB_OUTPUT"
       - name: Il lavoro, a porte chiuse (senza chiavi)
         if: steps.vuota.outputs.stato != 'vuota' && steps.q.outputs.segreti == ''
-        env: { L: "${{ steps.q.outputs.lavoro }}" }
+        env: { L: "${{ steps.q.outputs.lavoro }}", GH_TOKEN: "${{ steps.q.outputs.lavoro == 'coda' && github.token || '' }}" }
         run: |
           set -o pipefail
-          python3 strumenti/sala_chiusa.py "$L" --salva 2>/dev/null | tail -n 3 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g; s#https?://[^ ]+#[link]#g'
+          S=""; if [ "$L" = "coda" ]; then S="--smista"; fi
+          python3 strumenti/sala_chiusa.py "$L" --salva $S 2>/dev/null | tail -n 3 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g; s#https?://[^ ]+#[link]#g'
       - name: Il lavoro, a porte chiuse (con le chiavi della casella di posta)
         if: steps.vuota.outputs.stato != 'vuota' && steps.q.outputs.segreti == 'posta'
         env:
