@@ -558,55 +558,6 @@
   "quando": "2026-12-10 21:00"
  },
  {
-  "id": "n16-12-11-milano",
-  "file": "n16-12-11-milano.mp4",
-  "stile": "vhs",
-  "genere": "club+techno",
-  "bpm": 128,
-  "durata": 22.5,
-  "locali": [
-   {
-    "luogo": "Magazzini Generali",
-    "quando": "ven 11 22:30",
-    "serata": "Sama’abdalhadi",
-    "musica": "club"
-   },
-   {
-    "luogo": "Tempio del Futuro Perduto",
-    "quando": "ven 11 23:00",
-    "serata": "Oriental Techno Club - 東極玄音寺: Van Anh, Zenyee, DÅwN",
-    "musica": "techno"
-   },
-   {
-    "luogo": "Tunnel Club",
-    "quando": "ven 11 23:00",
-    "serata": "UNDERPASS - Joe Vanditti B2B WHITE OFF",
-    "musica": "club"
-   },
-   {
-    "luogo": "Apollo Milano",
-    "quando": "ven 11 23:00",
-    "serata": "Apollo Icons presents Folamour",
-    "musica": "club"
-   },
-   {
-    "luogo": "Q Club",
-    "quando": "ven 11 23:00",
-    "serata": "q|LAB pres PlastiQ Dreams",
-    "musica": "club"
-   },
-   {
-    "luogo": "VOLT",
-    "quando": "ven 11 23:59",
-    "serata": "TRIPOLISM + Mara Bravo",
-    "musica": "club"
-   }
-  ],
-  "didascalia": "Dove ballare stasera a Milano 👀 6 posti veri: quale scegli? Scrivilo nei commenti e mandalo a chi viene con te. Tutto su achevents.com/milano #milano #milanonight #cosafareamilano #clubbing #achevents · Foto e video: Pexels",
-  "titolo": "Dove ballare stasera a Milano",
-  "quando": "2026-12-11 14:00"
- },
- {
   "id": "n18-12-12-milano",
   "file": "n18-12-12-milano.mp4",
   "stile": "chat",
@@ -954,5 +905,354 @@
   "didascalia": "Dove ballare e sentire musica dal vivo in Romagna: Ravenna, Forlì, Cesena 👀 5 posti veri: quale scegli? Scrivilo nei commenti e mandalo a chi viene con te. Tutto su achevents.com/ravenna #romagna #ravenna #riviera #clubbing #achevents · Foto e video: Pexels",
   "titolo": "Dove ballare e sentire musica dal vivo in Romagna: Ravenna, Forlì, Cesena",
   "quando": "2026-12-05 11:00"
+ },
+ {
+  "id": "n21-12-14-milano",
+  "file": "n21-12-14-milano.mp4",
+  "stile": "polaroid",
+  "genere": "rock+disco+club",
+  "bpm": 114,
+  "durata": 18.9,
+  "locali": [
+   {
+    "luogo": "Circolo Magnolia, Segrate",
+    "quando": "mar 15 20:00",
+    "serata": "Chuck Ragan",
+    "musica": "rock"
+   },
+   {
+    "luogo": "Arci Bellezza",
+    "quando": "mar 15 20:30",
+    "serata": "A Good Year",
+    "musica": "disco"
+   },
+   {
+    "luogo": "Republic Milano",
+    "quando": "mar 15 23:30",
+    "serata": "Home",
+    "musica": "club"
+   },
+   {
+    "luogo": "Biko",
+    "quando": "gio 17 21:00",
+    "serata": "Sa-Roc",
+    "musica": "disco"
+   },
+   {
+    "luogo": "VOLT",
+    "quando": "gio 17 23:30",
+    "serata": "BAMBOUNOU + Dukwa",
+    "musica": "club"
+   }
+  ],
+  "didascalia": "Dove ballare a Milano in settimana 👀 5 posti veri: quale scegli? Scrivilo nei commenti e mandalo a chi viene con te. Tutto su achevents.com/milano #milano #milanonight #cosafareamilano #clubbing #achevents · Foto e video: Pexels",
+  "titolo": "Dove ballare a Milano in settimana",
+  "quando": "2026-12-14 18:30"
+ },
+ {
+  "id": "n22-12-16-bologna",
+  "file": "n22-12-16-bologna.mp4",
+  "stile": "vhs",
+  "genere": "rock+disco+club+serata+trap",
+  "bpm": 133,
+  "durata": 22.0,
+  "locali": [
+   {
+    "luogo": "Locomotiv Club",
+    "quando": "ven 18 20:30",
+    "serata": "Gazebo Penguins + Rude Cinno",
+    "musica": "rock"
+   },
+   {
+    "luogo": "Baumhaus",
+    "quando": "ven 18 21:00",
+    "serata": "R.A. The Rugged Man",
+    "musica": "disco"
+   },
+   {
+    "luogo": "DumBO",
+    "quando": "ven 18 22:00",
+    "serata": "XMAS-7",
+    "musica": "club"
+   },
+   {
+    "luogo": "Bravo Caffè",
+    "quando": "ven 18 22:15",
+    "serata": "Vacanze di Natale al Bravo",
+    "musica": "serata"
+   },
+   {
+    "luogo": "Estragon Club",
+    "quando": "ven 18 23:00",
+    "serata": "Party At Hogwarts",
+    "musica": "club"
+   },
+   {
+    "luogo": "Lab 16",
+    "quando": "ven 18 23:45",
+    "serata": "Urban Hub",
+    "musica": "trap"
+   }
+  ],
+  "didascalia": "Dove ballare a Bologna venerdì 18 dicembre 👀 6 posti veri: quale scegli? Scrivilo nei commenti e mandalo a chi viene con te. Tutto su achevents.com/bologna #bologna #bolognanight #cosafareabologna #clubbing #achevents · Foto e video: Pexels",
+  "titolo": "Dove ballare a Bologna venerdì 18 dicembre",
+  "quando": "2026-12-16 18:30"
+ },
+ {
+  "id": "n26-12-18-bologna",
+  "file": "n26-12-18-bologna.mp4",
+  "stile": "note",
+  "genere": "disco",
+  "bpm": 117,
+  "durata": 21.2,
+  "locali": [
+   {
+    "luogo": "Estragon Club",
+    "quando": "sab 19 21:00",
+    "serata": "Madame",
+    "musica": "disco"
+   },
+   {
+    "luogo": "Covo Club",
+    "quando": "sab 19 21:30",
+    "serata": "tonno",
+    "musica": "disco"
+   },
+   {
+    "luogo": "Locomotiv Club",
+    "quando": "sab 19 21:30",
+    "serata": "Discomostro",
+    "musica": "disco"
+   },
+   {
+    "luogo": "Velostazione Dynamo Bologna",
+    "quando": "sab 19 22:00",
+    "serata": "Maze pres. Grem, Hugo, Carlo Amadori, Nico",
+    "musica": "club"
+   },
+   {
+    "luogo": "ExDynamo",
+    "quando": "sab 19 22:00",
+    "serata": "Maze pres. Grem, Hugo, Carlo Amadori, Nico",
+    "musica": "club"
+   },
+   {
+    "luogo": "Millenium Club",
+    "quando": "sab 19 23:00",
+    "serata": "Eclettica Xmas: DJ Rou, Ugo Leone, Enki, NNick",
+    "musica": "club"
+   }
+  ],
+  "didascalia": "Dove ballare a Bologna sabato 19 dicembre 👀 6 posti veri: quale scegli? Scrivilo nei commenti e mandalo a chi viene con te. Tutto su achevents.com/bologna #bologna #bolognanight #cosafareabologna #clubbing #achevents · Foto e video: Pexels",
+  "titolo": "Dove ballare a Bologna sabato 19 dicembre",
+  "quando": "2026-12-18 18:30"
+ },
+ {
+  "id": "n24-12-17-emiliaromagna",
+  "file": "n24-12-17-emiliaromagna.mp4",
+  "stile": "lista",
+  "genere": "club",
+  "bpm": 123,
+  "durata": 19.8,
+  "locali": [
+   {
+    "luogo": "Vox Club · Modena",
+    "quando": "ven 18 20:30",
+    "serata": "Nitro",
+    "musica": "disco"
+   },
+   {
+    "luogo": "Cisim · Ravenna",
+    "quando": "ven 18 21:00",
+    "serata": "Appino",
+    "musica": "rock"
+   },
+   {
+    "luogo": "Mama's Club · Ravenna",
+    "quando": "ven 18 21:30",
+    "serata": "Bal Folk",
+    "musica": "disco"
+   },
+   {
+    "luogo": "DumBO · Bologna",
+    "quando": "ven 18 22:00",
+    "serata": "XMAS-7",
+    "musica": "club"
+   },
+   {
+    "luogo": "Velostazione Dynamo Bologna · Bologna",
+    "quando": "sab 19 22:00",
+    "serata": "Maze pres. Grem, Hugo, Carlo Amadori, Nico",
+    "musica": "club"
+   },
+   {
+    "luogo": "Millenium Club · Bologna",
+    "quando": "sab 19 23:00",
+    "serata": "Eclettica Xmas: DJ Rou, Ugo Leone, Enki, NNick",
+    "musica": "club"
+   }
+  ],
+  "didascalia": "Dove ballare in Emilia-Romagna il weekend prima di Natale 👀 6 posti veri: quale scegli? Scrivilo nei commenti e mandalo a chi viene con te. Tutto su achevents.com #emiliaromagna #bologna #ravenna #romagna #clubbing #achevents · Foto e video: Pexels",
+  "titolo": "Dove ballare in Emilia-Romagna il weekend prima di Natale",
+  "quando": "2026-12-17 21:00"
+ },
+ {
+  "id": "n16-12-11-milano",
+  "file": "n16-12-11-milano.mp4",
+  "stile": "vhs",
+  "genere": "club+techno",
+  "bpm": 128,
+  "durata": 22.5,
+  "locali": [
+   {
+    "luogo": "Magazzini Generali",
+    "quando": "ven 11 22:30",
+    "serata": "Sama’abdalhadi",
+    "musica": "club"
+   },
+   {
+    "luogo": "Tempio del Futuro Perduto",
+    "quando": "ven 11 23:00",
+    "serata": "Oriental Techno Club: Van Anh, Zenyee, DÅwN",
+    "musica": "techno"
+   },
+   {
+    "luogo": "Tunnel Club",
+    "quando": "ven 11 23:00",
+    "serata": "UNDERPASS - Joe Vanditti B2B WHITE OFF",
+    "musica": "club"
+   },
+   {
+    "luogo": "Apollo Milano",
+    "quando": "ven 11 23:00",
+    "serata": "Apollo Icons presents Folamour",
+    "musica": "club"
+   },
+   {
+    "luogo": "Q Club",
+    "quando": "ven 11 23:00",
+    "serata": "q|LAB pres PlastiQ Dreams",
+    "musica": "club"
+   },
+   {
+    "luogo": "Gate Milano",
+    "quando": "ven 11 23:00",
+    "serata": "BCCO: Blawan & ÜBERKIKZ & FENIM0RE",
+    "musica": "club"
+   }
+  ],
+  "didascalia": "Dove ballare stasera a Milano 👀 6 posti veri: quale scegli? Scrivilo nei commenti e mandalo a chi viene con te. Tutto su achevents.com/milano #milano #milanonight #cosafareamilano #clubbing #achevents · Foto e video: Pexels",
+  "titolo": "Dove ballare stasera a Milano",
+  "quando": "2026-12-11 14:00"
+ },
+ {
+  "id": "n23-12-17-milano",
+  "file": "n23-12-17-milano.mp4",
+  "stile": "neon",
+  "genere": "club+techno+dembow",
+  "bpm": 128,
+  "durata": 24.8,
+  "locali": [
+   {
+    "luogo": "Duro",
+    "quando": "ven 18 23:00",
+    "serata": "SOTTOSUONO x DURO: Mathew Jonson (Live)",
+    "musica": "club"
+   },
+   {
+    "luogo": "Tempio del Futuro Perduto",
+    "quando": "ven 18 23:00",
+    "serata": "Oriental Techno Club: Yunhee, Zenyee, ZHAZHA WANG",
+    "musica": "techno"
+   },
+   {
+    "luogo": "Alcatraz",
+    "quando": "ven 18 23:00",
+    "serata": "WTF – MERRY REGGAETON",
+    "musica": "dembow"
+   },
+   {
+    "luogo": "Magazzini Generali",
+    "quando": "ven 18 23:00",
+    "serata": "Gen Z",
+    "musica": "club"
+   },
+   {
+    "luogo": "Gate Milano",
+    "quando": "ven 18 23:00",
+    "serata": "Ben Klock & Ignez",
+    "musica": "club"
+   },
+   {
+    "luogo": "Republic Milano",
+    "quando": "ven 18 23:30",
+    "serata": "House of Republic",
+    "musica": "club"
+   },
+   {
+    "luogo": "VOLT",
+    "quando": "ven 18 23:59",
+    "serata": "REZNIK + Kekura",
+    "musica": "club"
+   }
+  ],
+  "didascalia": "Dove ballare a Milano venerdì 18 dicembre 👀 7 posti veri: quale scegli? Scrivilo nei commenti e mandalo a chi viene con te. Tutto su achevents.com/milano #milano #milanonight #cosafareamilano #clubbing #achevents · Foto e video: Pexels",
+  "titolo": "Dove ballare a Milano venerdì 18 dicembre",
+  "quando": "2026-12-17 18:30"
+ },
+ {
+  "id": "n25-12-18-milano",
+  "file": "n25-12-18-milano.mp4",
+  "stile": "locandine",
+  "genere": "rock+disco+techno+club",
+  "bpm": 123,
+  "durata": 25.7,
+  "locali": [
+   {
+    "luogo": "Q-HUB",
+    "quando": "sab 19 21:00",
+    "serata": "Shandon + Los Fastidios – Ska Punk Oi Fest Vol. 2",
+    "musica": "rock"
+   },
+   {
+    "luogo": "Lime",
+    "quando": "sab 19 21:00",
+    "serata": "Tony Colombo",
+    "musica": "disco"
+   },
+   {
+    "luogo": "Black Hole",
+    "quando": "sab 19 21:30",
+    "serata": "Suicide Commando",
+    "musica": "disco"
+   },
+   {
+    "luogo": "Club Dept 184",
+    "quando": "sab 19 23:00",
+    "serata": "Technocrazia",
+    "musica": "techno"
+   },
+   {
+    "luogo": "Circolo Magnolia, Segrate",
+    "quando": "sab 19 23:00",
+    "serata": "NATALE A CASA KHARFI - La festa più nonsense…",
+    "musica": "club"
+   },
+   {
+    "luogo": "BASE Milano",
+    "quando": "sab 19 23:30",
+    "serata": "SHREK PARTY",
+    "musica": "club"
+   },
+   {
+    "luogo": "Amnesia Milano",
+    "quando": "sab 19 23:30",
+    "serata": "Jamback, Not From Here",
+    "musica": "club"
+   }
+  ],
+  "didascalia": "Dove ballare a Milano sabato 19 dicembre 👀 7 posti veri: quale scegli? Scrivilo nei commenti e mandalo a chi viene con te. Tutto su achevents.com/milano #milano #milanonight #cosafareamilano #clubbing #achevents · Foto e video: Pexels",
+  "titolo": "Dove ballare a Milano sabato 19 dicembre",
+  "quando": "2026-12-18 14:00"
  }
 ]
