@@ -20,6 +20,10 @@ on:
     - cron: '55 8 * * 0,6'
     - cron: '55 11 * * 0,6'
     - cron: '55 14 * * 0,6'
+    # 3/12/2026 (Stefano 21:58 «aggiungi»): due giri di invio la sera, ogni giorno, alle 19:15 e alle 21:45 di Roma
+    # (ora d'inverno): mandano ciò che il tetto delle 24 ore ha tenuto fermo di giorno, così si arriva al limite ogni giorno
+    - cron: '15 18 * * *'
+    - cron: '45 20 * * *'
     - cron: '51 16 * * *'    # giro della sera: solo lettura delle risposte
     # 23/11/2026 (Stefano: «sì alle due modifiche dell'officina»): lettura ogni ora, dalle 8:05 alle 21:05 di Roma,
     # solo lettura + comandi lasciati + risposte approvate (nessuna lettera della campagna)
