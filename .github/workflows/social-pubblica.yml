@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+    inputs:
+      verifica:
+        description: 'Solo verifica del collegamento (niente pubblicazioni)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency: { group: social-pubblica, cancel-in-progress: false }
@@ -27,7 +32,7 @@ jobs:
       - name: Pubblica ciò che è in scadenza
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
-        run: python3 strumenti/social_pubblica.py
+        run: python3 strumenti/social_pubblica.py ${{ github.event.inputs.verifica == 'true' && '--verifica' || '' }}
       - name: Salva gli esiti nel repository privato
         if: always()
         run: |
