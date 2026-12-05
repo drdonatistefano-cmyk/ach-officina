@@ -17,7 +17,9 @@ if "$PGREP" -x "Google Chrome" >/dev/null 2>&1; then echo "Chrome non si chiude:
 rm -rf "$CASA/Library/Caches/Google/Chrome/"* 2>/dev/null
 for prof in "$P"/Default "$P"/Profile*; do
   [ -d "$prof" ] || continue
-  for c in "Cache" "Code Cache" "GPUCache" "Service Worker/CacheStorage" "Service Worker/ScriptCache" "DawnCache" "GrShaderCache"; do
+  # NON si toccano le cartelle «Service Worker»: lì vivono anche i programmi delle estensioni (il 5/12 averle
+  # svuotate ha lasciato l'estensione di Claude senza risposta finché non è stata ricaricata).
+  for c in "Cache" "Code Cache" "GPUCache" "DawnCache" "GrShaderCache"; do
     rm -rf "$prof/$c" 2>/dev/null
   done
 done

@@ -19,9 +19,9 @@ env = dict(os.environ, ACH_CASA=casa, ACH_OSASCRIPT=finto(d, "osa", "exit 0"), A
 r = subprocess.run(["bash", os.path.join(QUI, "pulizia_chrome.sh")], env=env, capture_output=True, text=True)
 if r.returncode: male.append("errore: " + r.stderr)
 for f in ["Default/Login Data", "Default/History", "Default/Bookmarks", "Default/Cookies", "Default/Extensions/x/1/manifest.json",
-          "Profile 1/Bookmarks", "Default/Service Worker/Database/f"]:
+          "Profile 1/Bookmarks", "Default/Service Worker/Database/f", "Default/Service Worker/CacheStorage/e"]:
     if not os.path.exists(os.path.join(P, f)): male.append("cancellato per sbaglio: " + f)
-for f in ["Default/Cache", "Default/Code Cache", "Default/GPUCache", "Profile 1/Cache", "Default/Service Worker/CacheStorage"]:
+for f in ["Default/Cache", "Default/Code Cache", "Default/GPUCache", "Profile 1/Cache"]:
     if os.path.exists(os.path.join(P, f)): male.append("cache rimasta: " + f)
 if os.listdir(os.path.join(casa, "Library/Caches/Google/Chrome")): male.append("cache di sistema rimasta")
 if not os.path.exists(os.path.join(d, "aperto")): male.append("Chrome non riaperto")
