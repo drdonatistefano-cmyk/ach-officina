@@ -10,12 +10,13 @@
 # Il Mac si spegne da solo SOLO se era acceso già prima dell'ora di spegnimento: se lo accendi tu la sera tardi,
 # non si spegne sotto le mani.
 
-# 5/12/2026 (Stefano 14:53: «da mezzogiorno alle 3 si accenda, e poi alle 3 o 3 e mezza massimo 4 si spenga»;
-# è la fascia del Chrome di casa per i social): acceso 11:55 (pronto alle 12), spento 15:30, tutti i giorni.
-lun 11:55 15:30
-mar 11:55 15:30
-mer 11:55 15:30
-gio 11:55 15:30
-ven 11:55 15:30
-sab 11:55 15:30
-dom 11:55 15:30
+# 5/12/2026 15:29 (Stefano: «valuta se il tempo è necessario, se no allarga la finestra»): 11:55-15:30 non basta.
+# YouTube vuole i caricamenti uno alla volta, i gruppi Facebook vanno distanziati (10 minuti tra due post della stessa
+# Pagina) e il giro dei commenti è la sera (8-10 per i gruppi). Finestra: 11:55-21:30 tutti i giorni.
+lun 11:55 21:30
+mar 11:55 21:30
+mer 11:55 21:30
+gio 11:55 21:30
+ven 11:55 21:30
+sab 11:55 21:30
+dom 11:55 21:30
