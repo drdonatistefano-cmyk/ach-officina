@@ -1,0 +1,21 @@
+# Orari del Mac di casa di Stefano (Mac del 2009). Li scrive la chat di coordinamento delle guide di Ach;
+# il Mac li rilegge da solo ogni 5 minuti (programma mac/orari_mac.py, installato con mac/installa.sh).
+#
+# Una riga per giorno della settimana:   lun 07:30 23:00   = si accende alle 7:30 e si spegne alle 23:00
+#                                        dom spento         = quel giorno resta spento
+# Una riga per una data precisa (vale più del giorno della settimana):
+#                                        2026-12-25 spento
+#                                        2026-12-24 09:00 13:00
+# Regole: l'ora di spegnimento è nello stesso giorno e dopo quella di accensione (al massimo 23:59).
+# Il Mac si spegne da solo SOLO se era acceso già prima dell'ora di spegnimento: se lo accendi tu la sera tardi,
+# non si spegne sotto le mani.
+
+# 5/12/2026 (Stefano 14:53: «da mezzogiorno alle 3 si accenda, e poi alle 3 o 3 e mezza massimo 4 si spenga»;
+# è la fascia del Chrome di casa per i social): acceso 11:55 (pronto alle 12), spento 15:30, tutti i giorni.
+lun 11:55 15:30
+mar 11:55 15:30
+mer 11:55 15:30
+gio 11:55 15:30
+ven 11:55 15:30
+sab 11:55 15:30
+dom 11:55 15:30
