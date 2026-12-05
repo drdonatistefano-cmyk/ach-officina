@@ -13,10 +13,11 @@
 # 5/12/2026 15:29 (Stefano: «valuta se il tempo è necessario, se no allarga la finestra»): 11:55-15:30 non basta.
 # YouTube vuole i caricamenti uno alla volta, i gruppi Facebook vanno distanziati (10 minuti tra due post della stessa
 # Pagina) e il giro dei commenti è la sera (8-10 per i gruppi). Finestra: 11:55-21:30 tutti i giorni.
-lun 11:55 21:30
-mar 11:55 21:30
-mer 11:55 21:30
-gio 11:55 21:30
-ven 11:55 21:30
-sab 11:55 21:30
-dom 11:55 21:30
+# 5/12/2026 16:57 (Stefano: «Voglio spendere meno»): 11:55-16:00; i commenti della sera passano al giorno dopo o a Business Suite.
+lun 11:55 16:00
+mar 11:55 16:00
+mer 11:55 16:00
+gio 11:55 16:00
+ven 11:55 16:00
+sab 11:55 16:00
+dom 11:55 16:00
