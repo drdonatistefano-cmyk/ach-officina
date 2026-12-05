@@ -32,6 +32,10 @@ pmset -a autorestart 1 2>/dev/null || true
 launchctl unload /Library/LaunchDaemons/com.ach.orari.plist 2>/dev/null || true
 launchctl load /Library/LaunchDaemons/com.ach.orari.plist
 sleep 5
+# 5/12/2026: nella stessa riga anche il Mac più veloce (velocizza.sh) e la sorveglianza di Chrome (come utente)
+curl -fsSL "$BASE/velocizza.sh" | bash || true
+U="${SUDO_USER:-$(stat -f %Su /dev/console)}"
+sudo -u "$U" -H bash -c "curl -fsSL $BASE/installa_sorveglia.sh | bash" || true
 echo
 echo "Fatto. Accensioni programmate (pmset -g sched):"
 pmset -g sched

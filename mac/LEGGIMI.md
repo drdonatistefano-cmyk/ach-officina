@@ -20,3 +20,11 @@ servizio dell'utente (`com.ach.sorveglia`): se Chrome non risponde per due giri 
 (la prima volta macOS chiede il permesso di controllare Google Chrome: OK). Si toglie con `disinstalla_sorveglia.sh`.
 Registro: `~/Library/Application Support/ach/sorveglia.log`. Prova: `prova_sorveglia_chrome.py`.
 Se si blocca tutto il Mac (il puntatore non si muove), il programma non può nulla: tasto di accensione tenuto 10 secondi.
+
+## Mac più veloce (5/12/2026)
+`velocizza.sh` (lo lancia `installa.sh`, che ora fa tutto in una riga: orari, velocità, sorveglianza di Chrome): niente stop
+con l'alimentatore (Chrome resta collegato alle chat), disco sempre pronto, trasparenze e animazioni ridotte (scheda
+video del 2009 su schermo 2560x1440), Dashboard spenta, Chrome senza app in sottofondo. Rapporto in
+`/usr/local/ach/mac-rapporto.txt`. Il resto si fa in Chrome: una sola chat alla volta, poche schede, Risparmio memoria
+acceso (Impostazioni → Prestazioni), estensioni al minimo. La spinta vera sarebbe un disco SSD al posto di quello
+meccanico (se il rapporto dice «Solid State: No»).
