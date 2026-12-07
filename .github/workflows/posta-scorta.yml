@@ -10,20 +10,11 @@ name: "Posta: ruota di scorta"
 # Il giorno 1 del mese prova le chiavi della casella (lavoro «prova-chiavi»), così la scorta è gonfia quando serve.
 on:
   schedule:
-    # gli orari dei giri del privato, anticipati perché qui i giri a orario partono in ritardo
-    - cron: '20 7 * * 1-5'
-    - cron: '50 8 * * 1-5'
-    - cron: '20 10 * * 1-5'
-    - cron: '50 11 * * 1-5'
-    - cron: '20 13 * * 1-5'
-    - cron: '50 14 * * 1-5'
-    - cron: '55 8 * * 0,6'
-    - cron: '55 11 * * 0,6'
-    - cron: '55 14 * * 0,6'
-    # 3/12/2026 (Stefano 21:58 «aggiungi»): due giri di invio la sera, ogni giorno, alle 19:15 e alle 21:45 di Roma
-    # (ora d'inverno): mandano ciò che il tetto delle 24 ore ha tenuto fermo di giorno, così si arriva al limite ogni giorno
-    - cron: '15 18 * * *'
-    - cron: '45 20 * * *'
+    # 7/12/2026 23:26 (Stefano: «fai in modo che partano sempre 500 lettere… non deve più accadere»): un giro ogni ora
+    # dalle 8:20 alle 22:20 di Roma (ora d'inverno), alle stesse ore tutti i giorni. Li lancia il timer di Cloudflare
+    # (servizi/worker.js, GIRI_ROMA, segue anche l'ora legale); questi sono la riserva. Un doppione non manda nulla:
+    # posta_invia.py riconosce il giro già fatto. Al posto dei 6 giri feriali, 3 del fine settimana e 2 della sera.
+    - cron: '20 7-21 * * *'
     - cron: '51 16 * * *'    # giro della sera: solo lettura delle risposte
     # 23/11/2026 (Stefano: «sì alle due modifiche dell'officina»): lettura ogni ora, dalle 8:05 alle 21:05 di Roma,
     # solo lettura + comandi lasciati + risposte approvate (nessuna lettera della campagna)
