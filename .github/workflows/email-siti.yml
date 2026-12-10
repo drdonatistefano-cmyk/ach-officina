@@ -33,6 +33,36 @@ jobs:
             /contatti/elenchi/siti-osm.csv
             /contatti/overture/overture_BO.csv
             /contatti/overture/overture_MI.csv
+            # 10/12/2026: tutte le province di Events, accese e in arrivo (strumenti/events_province.py)
+            /contatti/overture/overture_RA.csv
+            /contatti/overture/overture_FE.csv
+            /contatti/overture/overture_MO.csv
+            /contatti/overture/overture_FC.csv
+            /contatti/overture/overture_FI.csv
+            /contatti/overture/overture_RN.csv
+            /contatti/overture/overture_TO.csv
+            /contatti/overture/overture_PR.csv
+            /contatti/overture/overture_RE.csv
+            /contatti/overture/overture_PC.csv
+            /contatti/overture/overture_VR.csv
+            /contatti/overture/overture_GE.csv
+            /contatti/overture/overture_BA.csv
+            /contatti/overture/overture_PA.csv
+            /contatti/overture/overture_RM.csv
+            /contatti/overture/overture_NA.csv
+            /contatti/overture/overture_LE.csv
+            /contatti/overture/overture_VE.csv
+            /contatti/overture/overture_VA.csv
+            /contatti/overture/overture_PI.csv
+            /contatti/overture/overture_LI.csv
+            /contatti/overture/overture_SI.csv
+            /contatti/overture/overture_AR.csv
+            /contatti/overture/overture_MN.csv
+            /contatti/overture/overture_PD.csv
+            /contatti/overture/overture_TS.csv
+            /contatti/overture/overture_BZ.csv
+            /contatti/overture/overture_TN.csv
+            /contatti/overture/overture_CA.csv
             /contatti/eventi-locali-lotto1.csv
             /contatti/invii.csv
             /contatti/soggetti/soggetti.csv
@@ -42,6 +72,15 @@ jobs:
       - name: Programma di Events (repository pubblico)
         uses: actions/checkout@v4
         with: { repository: "${{ github.repository_owner }}/eventi-bologna", path: _events, fetch-depth: 1 }
+      - name: Province di Events in arrivo (ramo claude/events-nuove-province, se c'è)
+        # 10/12/2026 (Stefano: «tutti gli indirizzi… comprese le province che stanno per entrare»): le cartelle delle
+        # province non ancora accese si prendono dal ramo dove Events le prepara; quelle accese restano quelle di main.
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse -b claude/events-nuove-province \
+            "https://github.com/${{ github.repository_owner }}/eventi-bologna" /tmp/evn 2>/dev/null || exit 0
+          cd /tmp/evn && git sparse-checkout set --no-cone '/*/eventi*.js' '/*/mostre.js' '/*/serate.js' '/*/incontri.js' '/*/sport.js' '/*/visite.js' '/dati/osm_luoghi_*.json' || exit 0
+          for d in /tmp/evn/*/; do n=$(basename "$d"); [ -e "$GITHUB_WORKSPACE/_events/$n" ] || cp -r "$d" "$GITHUB_WORKSPACE/_events/$n"; done
+          for f in /tmp/evn/dati/osm_luoghi_*.json; do [ -e "$GITHUB_WORKSPACE/_events/dati/$(basename $f)" ] || cp "$f" "$GITHUB_WORKSPACE/_events/dati/"; done
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Chromium già scaricato nei giri prima (circa un minuto in meno a giro)
