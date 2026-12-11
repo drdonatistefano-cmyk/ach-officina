@@ -64,6 +64,9 @@ jobs:
             /contatti/overture/overture_TN.csv
             /contatti/overture/overture_CA.csv
             /contatti/eventi-locali-lotto1.csv
+            # 11/12/2026: gli elenchi delle altre lettere accese (tutti in contatti/): senza, events_elenco.py non vedeva i
+            # doppioni e 17 caselle finivano in due lettere (Napoli Sotterranea, MAV… già nella 6 Places Luoghi)
+            /contatti/*.csv
             /contatti/invii.csv
             /contatti/soggetti/soggetti.csv
             /contatti/soggetti/siti-trovati.csv
