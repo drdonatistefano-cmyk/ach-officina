@@ -20,13 +20,37 @@ on:
 permissions:
   contents: read
   actions: write
-concurrency:
-  group: social-pubblica-${{ github.event.inputs.verifica == 'true' && 'verifica' || github.event.inputs.luoghi == 'true' && 'luoghi' || 'giro' }}
-  cancel-in-progress: false
 jobs:
+  # 11/12/2026: la pianificazione di riserva (ogni 2 ore) metteva in coda un secondo giro dietro a quello acceso; restava in
+  # attesa per ore e poi veniva annullato quando il giro ripartiva da solo («fermato dopo 308 min, da guardare» nei conti).
+  # Ora la pianificazione fa un controllo di pochi secondi: se un giro è già acceso finisce subito, se no parte (la riserva serve).
+  serve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      avanti: ${{ steps.c.outputs.avanti }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # il giro che fa ripartire se stesso (e ogni lancio a mano) passa sempre: il vecchio è ancora acceso per pochi
+          # secondi e la coda del gruppo lo fa aspettare. Il controllo vale solo per la pianificazione di riserva.
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "avanti=si" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          n=$(gh run list -R ${{ github.repository }} -w social-pubblica.yml -s in_progress -L 20 --json databaseId \
+                --jq '[.[] | select(.databaseId != ${{ github.run_id }})] | length' 2>/dev/null || echo 0)
+          if [ "${n:-0}" -gt 0 ]; then echo "giro già acceso: niente da fare"; echo "avanti=no" >> "$GITHUB_OUTPUT"
+          else echo "avanti=si" >> "$GITHUB_OUTPUT"; fi
   pubblica:
+    needs: serve
+    if: needs.serve.outputs.avanti == 'si'
     runs-on: ubuntu-latest
     timeout-minutes: 358
+    concurrency:
+      group: social-pubblica-${{ github.event.inputs.verifica == 'true' && 'verifica' || github.event.inputs.luoghi == 'true' && 'luoghi' || 'giro' }}
+      cancel-in-progress: false
     steps:
       - name: Repository privato (programma e coda)
         uses: actions/checkout@v4
