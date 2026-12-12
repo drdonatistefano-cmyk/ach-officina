@@ -41,8 +41,9 @@ jobs:
     steps:
       # 26/11/2026 (Stefano 25/11 16:12, passo 1): il giro orario guarda prima la coda con una copia leggera (pochi secondi);
       # se è vuota finisce lì, senza scaricare tutto il privato. Ogni altro caso va esattamente come prima.
-      - name: Coda vuota? Servono le immagini? (copia leggera)
+      - name: Coda vuota? (copia leggera)
         id: coda
+        if: env.LAVORO == 'coda'
         uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/ristoranti-archivio
@@ -56,13 +57,6 @@ jobs:
         id: vuota
         if: env.LAVORO == 'coda'
         run: echo "stato=$(cd leggera && python3 strumenti/sala_chiusa.py --coda-vuota | tr -cd 'a-z')" >> "$GITHUB_OUTPUT"
-      # 12/12/2026 (Stefano 12:35 «fai tutte e 4, trova un modo per usare meno spazio»): circa 640 MB del privato sono archivi
-      # di immagini (vetrine, mappe dei video, foto dei giri) che servono a 5 lavori su 258. Gli altri scaricano il privato
-      # senza quelle cartelle e solo i file che servono (filter blob:none): circa un minuto in meno a lavoro.
-      - name: Servono le immagini?
-        id: img
-        if: env.LAVORO != 'coda'
-        run: echo "servono=$(cd leggera && python3 strumenti/sala_chiusa.py --immagini "$LAVORO" | tr -cd 'a-z')" >> "$GITHUB_OUTPUT"
       - name: Coda vuota, niente da fare
         if: steps.vuota.outputs.stato == 'vuota'
         run: echo "sala chiusa, coda vuota (copia leggera, nessuno scaricamento del privato)"
@@ -73,9 +67,6 @@ jobs:
           repository: ${{ github.repository_owner }}/ristoranti-archivio
           token: ${{ secrets.PRIVATO_TOKEN }}
           fetch-depth: 1
-          filter: ${{ steps.img.outputs.servono != 'si' && 'blob:none' || '' }}
-          sparse-checkout-cone-mode: false
-          sparse-checkout: ${{ steps.img.outputs.servono != 'si' && fromJSON('"/*\n!/coordinamento/contenuti/vetrine/\n!/contatti/mappe-video/\n!/contatti/foto-giri/"') || '' }}
       - uses: actions/setup-python@v5
         if: steps.vuota.outputs.stato != 'vuota'
         with: { python-version: '3.12' }
