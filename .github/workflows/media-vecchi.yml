@@ -1,0 +1,113 @@
+# 12/12/2026 (Stefano 12:51: «facciamo in modo che i media, dopo che sono stati utilizzati su più fronti, possano essere
+# cancellati, oppure scaricameli nel backup del disco fisso… e poi cancella i più vecchi»). Il deposito dei social (ramo
+# «social») cresceva di circa 200 MB al giorno: 2,5 GB in 12 giorni, officina a 3,6 GB (GitHub consiglia meno di 5).
+# Ogni domenica alle 9:17, DOPO la copia settimanale del NAS di casa (6:40-8:00, tutti i rami e i riferimenti):
+#   1. strumenti/media_vecchi.py (nel privato) sceglie i media già usati da più di 7 giorni e quelli mai usati entrati da
+#      più di 14 giorni; tiene la scorta, le uscite future e tutto ciò che un documento di contenuti nomina ancora;
+#   2. il ramo com'era va nel cestino: refs/cestino/AAAA-MM-GG/social (la copia del NAS della domenica dopo lo prende);
+#   3. il ramo «social» riparte da un commit senza storia con i soli media da tenere: GitHub libera lo spazio;
+#   4. l'elenco dei tolti va in contatti/media-tolti.csv del privato;
+#   5. i riferimenti del cestino più vecchi di 8 giorni si tolgono (il NAS li ha già copiati la domenica dopo).
+# Per riprendere un media tolto: git fetch origin refs/cestino/AAAA-MM-GG/social, poi git checkout FETCH_HEAD -- percorso.
+# Gratis (repository pubblico). Non scarica i video: lavora solo sull'elenco dei file.
+name: "Media vecchi del deposito dei social"
+on:
+  schedule:
+    - cron: "17 8 * * 0"     # domenica 9:17 ora italiana (inverno), dopo la copia del NAS
+  workflow_dispatch:
+    inputs:
+      secco:
+        description: "si = dice solo che cosa toglierebbe, senza toccare niente"
+        default: "no"
+permissions:
+  contents: write
+concurrency:
+  group: media-vecchi
+  cancel-in-progress: false
+jobs:
+  pulisci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SECCO: ${{ github.event.inputs.secco || 'no' }}
+    steps:
+      - name: Privato (programma e documenti dei contenuti)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/ristoranti-archivio
+          token: ${{ secrets.PRIVATO_TOKEN }}
+          fetch-depth: 1
+          sparse-checkout: |
+            strumenti
+            coordinamento/contenuti
+            contatti/media-tolti.csv
+          sparse-checkout-cone-mode: false
+          path: privato
+      - name: Deposito dei social (solo l'elenco dei file, senza scaricare i video)
+        run: |
+          git clone -q --filter=blob:none --no-checkout --single-branch -b social \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" deposito
+          cd deposito
+          git ls-tree -r -l HEAD > ../elenco.txt
+          git log --diff-filter=A --name-only --format='@%cs' HEAD | awk '/^@/{d=substr($0,2);next} NF{print d" "$0}' > ../date.txt
+          git rev-parse HEAD > ../vecchio.txt
+          wc -l ../elenco.txt
+      - name: Che cosa togliere
+        run: |
+          python3 privato/strumenti/prove_media_vecchi.py
+          python3 privato/strumenti/media_vecchi.py --elenco elenco.txt --date date.txt --json scelta.json
+          python3 -c "import json; d=json.load(open('scelta.json')); open('togli.txt','w').write(''.join(p+'\n' for p,_,_ in d['togli']))"
+          echo "da togliere: $(wc -l < togli.txt) file"
+      - name: Cestino e ramo alleggerito
+        if: env.SECCO != 'si'
+        run: |
+          [ -s togli.txt ] || { echo "niente da togliere"; exit 0; }
+          cd deposito
+          git config user.name "ach-officina"; git config user.email "actions@users.noreply.github.com"
+          VECCHIO=$(cat ../vecchio.txt); OGGI=$(TZ=Europe/Rome date +%F)
+          git push -q origin "$VECCHIO:refs/cestino/$OGGI/social"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/indice"
+          git read-tree "$VECCHIO"
+          git rm --cached -q --pathspec-from-file=../togli.txt
+          ALBERO=$(git write-tree)
+          NUOVO=$(git commit-tree "$ALBERO" -m "Deposito dei social alleggerito il $OGGI: $(wc -l < ../togli.txt) media vecchi nel cestino refs/cestino/$OGGI/social")
+          unset GIT_INDEX_FILE
+          # --force-with-lease: se nel frattempo qualcuno ha aggiunto media, non si sovrascrive niente (si riprova domenica)
+          git -c push.negotiate=false push -q --force-with-lease="refs/heads/social:$VECCHIO" origin "$NUOVO:refs/heads/social"
+          echo "ramo social rifatto: $(git ls-tree -r --name-only "$NUOVO" | wc -l) file tenuti"
+      - name: Registro dei tolti nel privato
+        if: env.SECCO != 'si'
+        run: |
+          [ -s togli.txt ] || exit 0
+          cd privato
+          OGGI=$(TZ=Europe/Rome date +%F)
+          python3 - "$OGGI" <<'PY'
+          import csv, json, os, sys
+          oggi = sys.argv[1]
+          d = json.load(open("../scelta.json"))
+          f = "contatti/media-tolti.csv"
+          nuovo = not os.path.exists(f)
+          with open(f, "a", newline="", encoding="utf-8") as fh:
+              w = csv.writer(fh)
+              if nuovo:
+                  w.writerow(["data", "percorso", "byte", "motivo", "come_si_riprende"])
+              for p, b, m in d["togli"]:
+                  w.writerow([oggi, p, b, m, f"git fetch origin refs/cestino/{oggi}/social && git checkout FETCH_HEAD -- {p}"])
+          PY
+          git config user.name "ach-officina"; git config user.email "actions@users.noreply.github.com"
+          git add contatti/media-tolti.csv
+          git commit -q -m "Media vecchi: $(wc -l < ../togli.txt) media tolti dal deposito dei social (cestino refs/cestino/$OGGI/social)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*5)); done
+      - name: Cestino più vecchio di 8 giorni e rami di prova
+        if: env.SECCO != 'si'
+        run: |
+          cd deposito
+          LIMITE=$(TZ=Europe/Rome date -d '8 days ago' +%F)
+          git ls-remote origin 'refs/cestino/*' | awk '{print $2}' | while read r; do
+            g=$(echo "$r" | cut -d/ -f3)
+            if [[ "$g" < "$LIMITE" ]]; then git push -q origin ":$r" && echo "tolto dal cestino: $r"; fi
+          done
+          # rami lasciati dalla prova del 12/12/2026 (le chat non possono togliere rami)
+          for r in claude/prova-media claude/prova-media-base; do
+            git ls-remote --exit-code origin "refs/heads/$r" >/dev/null && git push -q origin ":refs/heads/$r" && echo "tolto il ramo di prova $r" || true
+          done
