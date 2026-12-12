@@ -49,7 +49,7 @@ jobs:
             "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" deposito
           cd deposito
           git ls-tree -r -l HEAD > ../elenco.txt
-          git log --diff-filter=A --name-only --format='@%cs' HEAD | awk '/^@/{d=substr($0,2);next} NF{print d" "$0}' > ../date.txt
+          git log --no-renames --diff-filter=A --name-only --format='@%cs' HEAD | awk '/^@/{d=substr($0,2);next} NF{print d" "$0}' > ../date.txt
           git rev-parse HEAD > ../vecchio.txt
           wc -l ../elenco.txt
       - name: Che cosa togliere
