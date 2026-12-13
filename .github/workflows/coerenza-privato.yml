@@ -28,6 +28,9 @@ jobs:
         run: python3 strumenti/prove_sala_chiusa.py | tail -n 1
       - name: Pulizia dei rami già pubblicati (solo il numero esce qui)
         continue-on-error: true
+        env:   # 13/12/2026 (Cobra): rami delle guide decisi da Stefano (rami-superati.txt «repo:ramo»); la chiave deve avere
+          #   Contents in scrittura su quei repository, altrimenti il ramo resta e non si tocca niente
+          GH_RAMI_TOKEN: ${{ secrets.GH_RAMI_TOKEN || secrets.PRIVATO_TOKEN }}
         run: |
           git config user.name "ach-officina"; git config user.email "actions@users.noreply.github.com"
           git fetch -q --filter=blob:none --unshallow origin || git fetch -q --unshallow origin || true
