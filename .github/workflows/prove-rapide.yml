@@ -1,0 +1,39 @@
+name: Prove rapide (dopo ogni modifica)
+# 15/12/2026, Stefano alla chat di coordinamento (16:15 «si» alla fase A del piano di efficienza, passo A1): ogni due ore
+# dalle 7 alle 23 di Roma, se nelle ultime due ore e dieci un commit del privato ha toccato programmi, regole o posta, girano le prove
+# legate ai file cambiati (lavoro «prove-rapide» della sala chiusa = strumenti/rapide_dopo_commit.py). Una prova rotta si vede
+# entro due ore, non la notte dopo. Gratis: l'officina è pubblica, zero minuti del privato. Senza commit nuovi il lavoro
+# finisce in pochi secondi senza installare nulla. Salva solo contatti/prove-notte/RAPIDE.json, e solo se l'esito cambia.
+on:
+  schedule:
+    # ogni due ore (9 giri al giorno): ogni ora superava il tetto dei giri programmati (strumenti/orologi.py, 120 al giorno)
+    - cron: "17 6-22/2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: "sala-chiusa-prove-rapide", cancel-in-progress: true }
+jobs:
+  rapide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Repository privato (programmi e dati)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/ristoranti-archivio
+          token: ${{ secrets.PRIVATO_TOKEN }}
+          fetch-depth: 40
+      - name: C'è un commit nuovo su programmi, regole o posta?
+        id: nuovo
+        run: |
+          n=$(git log --since="130 minutes ago" --name-only --format= | grep -cE '^(strumenti/|servizi/|coordinamento/REGOLE|posta/)' || true)
+          echo "file cambiati: $n"
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.nuovo.outputs.n != '0'
+        with: { python-version: '3.12' }
+      - name: Prove legate ai file cambiati, a porte chiuse
+        if: steps.nuovo.outputs.n != '0'
+        run: |
+          set -o pipefail
+          python3 strumenti/sala_chiusa.py prove-rapide --salva 2>/dev/null | tail -n 3 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g; s#https?://[^ ]+#[link]#g'
