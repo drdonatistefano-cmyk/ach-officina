@@ -40,6 +40,13 @@ jobs:
         run: |
           set -o pipefail
           python3 strumenti/sala_chiusa.py cobra-archivio --salva 2>/dev/null | tail -n 3 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g; s#https?://[^ ]+#[link]#g'
+      # 15/12/2026 (Stefano 16:15 «si», piano di efficienza A4): le pagine che Xweb non ha letto, giudicate una volta
+      # (rotto / temporaneo per 30 giorni / vivo) in contatti/letture/xweb/decisi.csv del privato
+      - name: Pagine non lette da Xweb, classificate
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 strumenti/sala_chiusa.py xweb-classifica --salva 2>/dev/null | tail -n 3 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g; s#https?://[^ ]+#[link]#g'
       - name: Elenchi ufficiali delle strutture ricettive (la prima domenica del mese)
         continue-on-error: true
         run: |
