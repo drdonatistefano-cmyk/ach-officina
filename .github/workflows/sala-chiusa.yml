@@ -13,7 +13,10 @@ on:
   schedule:
     # 30/11/2026 (Stefano 11:50 «sistema sta roba»): GitHub ritarda di 40-60 minuti e a volte salta il giro orario (30/11:
     # nessun giro fra 08:55Z e 10:33Z, Xweb in coda dalle 10:00 partito alle 11:33): ogni 15 minuti. A coda vuota pochi secondi.
-    - cron: "2,17,32,47 * * * *"
+    # 15/12/2026 (Stefano: «semplifica, razionalizza»): era ogni 15 minuti (108 giri al giorno quasi tutti a vuoto). Ora la
+    # coda la sveglia chi chiede un lavoro (sala_chiusa.py --sveglia) e il worker di Cloudflare ogni ora; questa è l'ultima
+    # riserva, se anche il worker si fermasse.
+    - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       lavoro:
