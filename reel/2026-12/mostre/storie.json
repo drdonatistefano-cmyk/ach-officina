@@ -1,0 +1,50 @@
+{
+ "st6-mostre": {
+  "file": "st6-mostre.mp4",
+  "durata": 27.0,
+  "titolo": "4 mostre nei paesi dell'Emilia, fuori città",
+  "mostre": [
+   "Arnaldo Pomodoro, un racconto fotografico · Castello Campori, Soliera · fino al 10 gennaio 2027",
+   "Le acque del caos e l'ordine di Maat · Musei di Palazzo dei Pio - Sala dei Mori, Carpi · fino al 29 marzo 2027",
+   "Marcello Provenzale da Cento · Pinacoteca Civica, Cento · fino al 10 gennaio 2027",
+   "Presepi sotto i ponti e chiese di Comacchio · Comacchio, centro storico, Comacchio · fino al 6 gennaio 2027"
+  ],
+  "didascalia": "Mostre nei paesi dell'Emilia: Soliera, Carpi, Cento, Comacchio · orari e biglietti su achevents.com · Mappa © OpenStreetMap"
+ },
+ "st7-mostre": {
+  "file": "st7-mostre.mp4",
+  "durata": 27.0,
+  "titolo": "grande fotografia: 4 mostre tra Bologna e Milano",
+  "mostre": [
+   "Elliott Erwitt. L'arte di osservare · Museo Civico Archeologico, Bologna · fino al 28 febbraio 2027",
+   "Edith Tudor Hart. Tra fotografia e spionaggio · Palazzo Pepoli – Museo della Storia di Bologna, Bologna · fino al 28 febbraio 2027",
+   "Martin Parr. Ironia & Amore · Spazio Varesina 204, Milano · fino al 28 febbraio 2027",
+   "Inge Morath. Lo sguardo laterale · Fabbrica del Vapore, Milano · fino al 28 febbraio 2027"
+  ],
+  "didascalia": "Mostre di fotografia a Bologna e Milano · orari e biglietti su achevents.com · Mappa © OpenStreetMap"
+ },
+ "st8-mostre": {
+  "file": "st8-mostre.mp4",
+  "durata": 27.0,
+  "titolo": "Milano: Picabia, Matisse, Tiziano, Abramović",
+  "mostre": [
+   "Picabia. Aprire le porte della notte · Palazzo Reale, Milano · fino al 24 gennaio 2027",
+   "Matisse. Il mondo in una stanza · MUDEC – Museo delle Culture, Milano · fino al 21 febbraio 2027",
+   "Un Tiziano per Milano · Museo Poldi Pezzoli, Milano · fino al 25 gennaio 2027",
+   "MAE – Marina Abramović Element · Palazzo Citterio, Milano · fino al 17 febbraio 2027"
+  ],
+  "didascalia": "Grandi mostre a Milano: Picabia, Matisse, Tiziano, Abramović · orari e biglietti su achevents.com/milano · Mappa © OpenStreetMap"
+ },
+ "st9-mostre": {
+  "file": "st9-mostre.mp4",
+  "durata": 27.0,
+  "titolo": "Firenze: Artemisia, Monet, Brunelleschi, Collodi",
+  "mostre": [
+   "Artemisia Gentileschi a Firenze · Museo degli Innocenti, Firenze · fino al 4 aprile 2027",
+   "Immersive Monet · Cattedrale dell’Immagine, Firenze · fino al 29 marzo 2027",
+   "Volti e Figure: Brunelleschi dal suo riscoperto ritratto del Buggiano · Palazzo Guadagni Strozzi Sacrati, Firenze · fino al 14 febbraio 2027",
+   "Col vivo splendore di Collodi. L’italiano che ride nel mondo · Società Dante Alighieri, Firenze · fino al 3 febbraio 2027"
+  ],
+  "didascalia": "Mostre a Firenze: Artemisia Gentileschi, Monet, Brunelleschi, Collodi · orari e biglietti su achevents.com/firenze · Mappa © OpenStreetMap"
+ }
+}
