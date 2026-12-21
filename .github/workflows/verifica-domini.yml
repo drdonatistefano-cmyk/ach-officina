@@ -62,8 +62,15 @@ jobs:
         if: always()
         run: |
           set +e
+          # 21/12/2026 (Cobra; Stefano «va risolto alla radice e fatto in modo che non accada più»): dal 18/12 salute_posta.py
+          # si fermava con un errore nascosto da 2>/dev/null e il giro diceva «invariata» ricopiando il rapporto vecchio
+          # (l'allarme dello spam si leggeva su numeri del 17/12). Ora l'errore si vede nel registro e il giro diventa rosso.
+          set -o pipefail
           python3 strumenti/prove_salute_posta.py | tail -n 1 || { echo "prove non riuscite: salute non rifatta"; exit 1; }
-          python3 strumenti/salute_posta.py 2>/dev/null | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g'
+          python3 strumenti/salute_posta.py 2>&1 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g' \
+            || { echo "::error::salute_posta.py si è fermato: rapporto non rifatto"; exit 1; }
+          grep -q "^# Salute della posta — $(TZ=Europe/Rome date +%d/%m/%Y)" contatti/posta-salute.md \
+            || { echo "::error::posta-salute.md non porta la data di oggi: rapporto non rifatto"; exit 1; }
           cp contatti/posta-salute.md /tmp/posta-salute.md
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
