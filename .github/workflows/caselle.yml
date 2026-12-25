@@ -52,9 +52,9 @@ jobs:
           m=$(echo "$MINUTI" | tr -cd '0-9'); [ -z "$m" ] && m=50; [ "$m" -gt 60 ] && m=60
           # 24/12/2026 (Stefano: lettere, priorità ai luoghi di Events, poi ai ristoranti): prima queste caselle, che da sole
           # non arrivavano mai in tempo dietro le migliaia delle liste generiche (567 di P1-EM e 136 di P2C scadute)
-          python3 strumenti/caselle.py --segnali --quali "campagna:P1-E,P1-E3,P2C,P1-EM,P2-AC,P2-AE" --minuti 15 2>/dev/null | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g'
-          python3 strumenti/caselle.py --segnali --quali "$q" --minuti "$m" 2>/dev/null | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g'
-          python3 strumenti/caselle.py --coda 2>/dev/null | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g'
+          python3 strumenti/caselle.py --segnali --quali "campagna:P1-E,P1-E3,P2C,P1-EM,P2-AC,P2-AE" --minuti 15 2>&1 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g'
+          python3 strumenti/caselle.py --segnali --quali "$q" --minuti "$m" 2>&1 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g'
+          python3 strumenti/caselle.py --coda 2>&1 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g'
           mkdir -p /tmp/caselle && cp contatti/caselle/* /tmp/caselle/
       - name: Salva nel repository privato (solo la cartella contatti/caselle)
         run: |
@@ -99,8 +99,8 @@ jobs:
           python3 strumenti/prove_cobra.py > /tmp/prove-cobra.txt 2>&1 || { echo "prove di Cobra non riuscite: stanotte non gira"; exit 0; }
           tail -n 1 /tmp/prove-cobra.txt
           b=""; { python3 -m pip install --quiet playwright && python3 -m playwright install --with-deps chromium; } > /dev/null 2>&1 || b="--senza-browser"
-          python3 strumenti/cobra.py --verifica --quali "campagna:P1-E,P1-E3,P2C,P1-EM,P2-AC,P2-AE" --minuti 12 --fili 32 $b 2>/dev/null | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g; s#https?://[^ ]+#[link]#g'
-          python3 strumenti/cobra.py --verifica --quali tutte --minuti 30 --fili 32 $b 2>/dev/null | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g; s#https?://[^ ]+#[link]#g'
+          python3 strumenti/cobra.py --verifica --quali "campagna:P1-E,P1-E3,P2C,P1-EM,P2-AC,P2-AE" --minuti 12 --fili 32 $b 2>&1 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g; s#https?://[^ ]+#[link]#g'
+          python3 strumenti/cobra.py --verifica --quali tutte --minuti 30 --fili 32 $b 2>&1 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g; s#https?://[^ ]+#[link]#g'
           # 22/11/2026: dal 22/11 in contatti/cobra ci sono anche le cartelle delle missioni; «cp contatti/cobra/*» usciva con
           # errore e il lavoro della notte non si salvava. Ora si copia tutto (cartelle comprese) e si esce solo se manca esiti.csv.
           rm -rf /tmp/cobra; mkdir -p /tmp/cobra; cp -r contatti/cobra/. /tmp/cobra/ 2>/dev/null; [ -f /tmp/cobra/esiti.csv ] || { echo "niente da salvare"; exit 0; }
