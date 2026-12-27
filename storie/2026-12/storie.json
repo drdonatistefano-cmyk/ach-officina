@@ -1,0 +1,62 @@
+{
+ "st1-mostre": {
+  "file": "st1-mostre.mp4",
+  "durata": 27.0,
+  "titolo": "4 grandi mostre in 4 città dell'Emilia-Romagna",
+  "mostre": [
+   "Magnus. Eroi e no · Palazzo Fava, Bologna · fino al 10 gennaio 2027",
+   "Da Monet a Van Gogh a Kandinsky · Palazzo dei Diamanti, Ferrara · fino al 10 gennaio 2027",
+   "Robert Doisneau · Palazzo dei Musei, Modena · fino al 24 gennaio 2027",
+   "Supremalia – Nicola Samorì · MAR - Museo d'Arte della città di Ravenna, Ravenna · fino al 17 gennaio 2027"
+  ],
+  "didascalia": "4 grandi mostre in 4 città dell'Emilia-Romagna · orari e biglietti su achevents.com · Mappa © OpenStreetMap"
+ },
+ "st2-mostre": {
+  "file": "st2-mostre.mp4",
+  "durata": 27.0,
+  "titolo": "4 mostre da vedere a Milano a dicembre",
+  "mostre": [
+   "Alex Da Corte. Housepainter II · Fondazione Prada, Milano · fino al 31 dicembre",
+   "Carla Cerati. Plurale femminile · Palazzo Reale, Milano · fino al 10 gennaio 2027",
+   "Shilpa Gupta. One Palm Closer to the Sky · GAM – Galleria d'Arte Moderna, Milano · fino al 6 gennaio 2027",
+   "Giorgio Armani Privé 2005-2025 · Armani/Silos, Milano · fino al 20 dicembre"
+  ],
+  "didascalia": "Mostre da vedere a Milano a dicembre · orari e biglietti su achevents.com/milano · Mappa © OpenStreetMap"
+ },
+ "st3-mostre": {
+  "file": "st3-mostre.mp4",
+  "durata": 27.0,
+  "titolo": "4 mostre da vedere a Firenze a dicembre",
+  "mostre": [
+   "Anish Kapoor. Untrue Unreal · Palazzo Strozzi, Firenze · fino al 21 dicembre",
+   "Oltre il Rinascimento. Tra Dürer e Parmigianino · Palazzo Medici Riccardi, Firenze · fino al 5 gennaio 2027",
+   "I leoni di Firenze · Palazzo Vecchio, Firenze · fino al 18 gennaio 2027",
+   "Officina Bardini. Trame rivelate: i tessuti, i tappeti e gli arazzi · Museo Stefano Bardini, Firenze · fino al 31 gennaio 2027"
+  ],
+  "didascalia": "Mostre da vedere a Firenze a dicembre · orari e biglietti su achevents.com/firenze · Mappa © OpenStreetMap"
+ },
+ "st4-mostre": {
+  "file": "st4-mostre.mp4",
+  "durata": 27.0,
+  "titolo": "4 mostre a ingresso libero tra Bologna, Milano e Ferrara",
+  "mostre": [
+   "Pittori di Cinema · Biblioteca Salaborsa, Bologna · fino al 19 dicembre",
+   "Davide Benati. Portolano · OTTO Gallery, Bologna · fino al 9 gennaio 2027",
+   "Uwe Wittwer. Controcorrente · Galleria Monica De Cardenas, Milano · fino al 9 gennaio 2027",
+   "Vancini 100 anni - Mostra fotografica · Piazza del Municipio, Ferrara · fino al 18 dicembre"
+  ],
+  "didascalia": "Mostre a ingresso libero tra Bologna, Milano e Ferrara · orari e biglietti su achevents.com · Mappa © OpenStreetMap"
+ },
+ "st5-mostre": {
+  "file": "st5-mostre.mp4",
+  "durata": 27.0,
+  "titolo": "Bologna: 4 mostre per le feste",
+  "mostre": [
+   "Il cielo in terra. San Francesco e Bologna tra Cinque e Seicento · Pinacoteca Nazionale di Bologna, Bologna · fino al 10 gennaio 2027",
+   "VIVA VARDA! Il cinema è donna · Galleria Modernissimo, Bologna · fino al 10 gennaio 2027",
+   "Cuoghi Corsello. Tra le nuvole · MAMbo – Museo d'Arte Moderna di Bologna, Bologna · fino al 10 gennaio 2027",
+   "Chiara Lecca. Garden of Èden · Museo d'Arte Lercaro, Bologna · fino al 10 gennaio 2027"
+  ],
+  "didascalia": "Mostre da vedere a Bologna durante le feste · orari e biglietti su achevents.com/bologna · Mappa © OpenStreetMap"
+ }
+}
