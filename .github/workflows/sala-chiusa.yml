@@ -89,7 +89,12 @@ jobs:
         run: |
           set -o pipefail
           S=""; if [ "$L" = "coda" ]; then S="--smista"; fi
-          python3 strumenti/sala_chiusa.py "$L" --salva $S 2>/dev/null | tail -n 3 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g; s#https?://[^ ]+#[link]#g'
+          e=0
+          python3 strumenti/sala_chiusa.py "$L" --salva $S 2>/dev/null | tail -n 3 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/[email]/g; s#https?://[^ ]+#[link]#g' | tee /tmp/esito.txt || e=$?
+          # 29/12/2026 (Stefano 23:16, «una marea di email … lavori falliti»): un lavoro «…-prova-…» lo chiede una chat mentre prova una
+          # bozza: se la prova non passa ed è scritta nel registro del privato, è un risultato per la chat, non un guasto da scrivere a Stefano
+          case "$L" in *-prova-*) if [ $e != 0 ] && grep -q "andato male.*salvataggio: si" /tmp/esito.txt; then echo "::warning::prova non passata: l'esito è nel registro del privato"; e=0; fi;; esac
+          exit $e
       - name: Il lavoro, a porte chiuse (con le chiavi della casella di posta)
         if: steps.vuota.outputs.stato != 'vuota' && steps.q.outputs.segreti == 'posta'
         env:
