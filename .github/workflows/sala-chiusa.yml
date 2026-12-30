@@ -65,8 +65,33 @@ jobs:
       - name: Coda vuota, niente da fare
         if: steps.vuota.outputs.stato == 'vuota'
         run: echo "sala chiusa, coda vuota (copia leggera, nessuno scaricamento del privato)"
+      # 30/12/2026 (Stefano: «40 minuti per 7 mail … risolvere definitivamente»): «leggi la posta» scaricava tutto l'archivio
+      # (3,5 GB, 77 secondi su 140) per 50 secondi di lavoro. Qui solo quello che serve; ogni altro lavoro come prima.
+      - name: Repository privato, copia leggera per leggere la posta
+        if: env.LAVORO == 'posta-leggi'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/ristoranti-archivio
+          token: ${{ secrets.PRIVATO_TOKEN }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/achdishes/
+            !/archivio/
+            !/confronto/
+            !/coordinamento/contenuti/
+            !/coordinamento/facebook/
+            !/contatti/letture/
+            !/contatti/foto-giri/
+            !/contatti/mappe-video/
+            !/contatti/overture/
+            !/contatti/cerca/
+            !/contatti/raccolto/
+            !/contatti/mondo/
       - name: Repository privato (programmi e dati)
-        if: steps.vuota.outputs.stato != 'vuota'
+        if: steps.vuota.outputs.stato != 'vuota' && env.LAVORO != 'posta-leggi'
         uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/ristoranti-archivio
