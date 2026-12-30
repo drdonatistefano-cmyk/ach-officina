@@ -1,4 +1,6 @@
 name: Sala chiusa
+# 30/12/2026: il titolo del giro dice il lavoro, così «leggi la posta» vede se la fila della posta è occupata
+run-name: "Sala chiusa: ${{ github.event.inputs.lavoro || 'coda' }}"
 # 20/11/2026 (Stefano: «costruire qualcosa per ovviare ai consumi GitHub»). Un lavoro del repository privato eseguito
 # qui, dove i minuti sono gratuiti, «a porte chiuse»: il lavoro si sceglie per NOME da un elenco chiuso che sta nel
 # privato (strumenti/sala_chiusa.json), tutto quello che scrive finisce in un file del privato
